@@ -1,0 +1,95 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Products";
+    var count = (int)(ViewBag.Count ?? 0);
+    var total = (decimal)(ViewBag.TotalValue ?? 0m);
+    var q = (string)(ViewBag.Query ?? "");
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-12">
+        <div class="hero-card">
+            <div class="d-flex align-items-center gap-3">
+                <div class="hero-icon"><i class="fa-solid fa-warehouse"></i></div>
+                <div>
+                    <h1 class="hero-title">Product Inventory Manager</h1>
+                    <div class="hero-sub">Dictionary backed storage, fast operations</div>
+                </div>
+                <div class="ms-auto d-flex gap-2">
+                    <a asp-action="Create" class="btn btn-forest">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-list-ol"></i></div>
+            <div>
+                <div class="stat-label">Total products</div>
+                <div class="stat-value">@count</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+                <div class="stat-label">Total value</div>
+                <div class="stat-value">R @total.ToString("N2")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <form method="get" class="search-box" asp-action="Index">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input name="q" value="@q" class="form-control search-input" placeholder="Search by id or name" />
+            <button class="btn btn-forest" type="submit">Search</button>
+            @if (!string.IsNullOrWhiteSpace(q))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            }
+        </form>
+    </div>
+</div>
+
+<div class="card forest-card">
+    <div class="table-responsive">
+        <table class="table align-middle table-borderless table-hover">
+            <thead class="table-forest">
+                <tr>
+                    <th style="width:140px">Product ID</th>
+                    <th>Name</th>
+                    <th style="width:180px">Price</th>
+                    <th style="width:220px">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><span class="id-badge"><i class="fa-solid fa-hashtag"></i> @p.ProductID</span></td>
+                        <td>@p.Name</td>
+                        <td>R @p.Price.ToString("N2")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@p.ProductID" class="btn btn-sm btn-outline-forest">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@p.ProductID" class="btn btn-sm btn-outline-forest">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@p.ProductID" class="btn btn-sm btn-danger">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

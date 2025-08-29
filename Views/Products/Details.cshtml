@@ -1,0 +1,21 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+<div class="card forest-card">
+    <div class="card-header table-forest"><i class="fa-solid fa-eye"></i> Product details</div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Product ID</dt>
+            <dd class="col-sm-9">@Model.ProductID</dd>
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Price</dt>
+            <dd class="col-sm-9">R @Model.Price.ToString("N2")</dd>
+        </dl>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.ProductID" class="btn btn-forest"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+        </div>
+    </div>
+</div>

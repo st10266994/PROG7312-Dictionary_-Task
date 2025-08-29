@@ -1,0 +1,20 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Delete Product";
+}
+<div class="card forest-card">
+    <div class="card-header bg-danger text-white"><i class="fa-solid fa-triangle-exclamation"></i> Confirm delete</div>
+    <div class="card-body">
+        <p>Delete this product</p>
+        <ul>
+            <li><strong>ID</strong> @Model.ProductID</li>
+            <li><strong>Name</strong> @Model.Name</li>
+            <li><strong>Price</strong> R @Model.Price.ToString("N2")</li>
+        </ul>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="ProductID" />
+            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

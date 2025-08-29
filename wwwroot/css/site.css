@@ -1,0 +1,213 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+:root {
+    --timberwolf: #dad7cdff;
+    --sage: #a3b18aff;
+    --fern-green: #588157ff;
+    --hunter-green: #3a5a40ff;
+    --brunswick-green: #344e41ff;
+    --white: #ffffff;
+}
+
+body {
+    background: linear-gradient(135deg, var(--brunswick-green), var(--hunter-green));
+    color: var(--timberwolf);
+}
+
+.nav-forest {
+    background: linear-gradient(135deg, var(--brunswick-green), var(--hunter-green));
+    border-bottom: 2px solid rgba(255,255,255,.08);
+}
+
+.brand {
+    font-weight: 900;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: .5px;
+}
+
+    .brand i {
+        color: var(--sage);
+    }
+
+.nav-pill {
+    color: var(--timberwolf) !important;
+    padding: .5rem .9rem;
+    border-radius: .75rem;
+    margin-left: .35rem;
+    transition: .2s;
+}
+
+    .nav-pill:hover,
+    .nav-pill.active {
+        background: rgba(255,255,255,.08);
+    }
+
+.forest-footer {
+    background: linear-gradient(135deg, var(--hunter-green), var(--brunswick-green));
+    border-top: 2px solid rgba(255,255,255,.08);
+}
+
+.foot-note {
+    color: var(--sage);
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+/* hero */
+.hero-card {
+    background: linear-gradient(135deg, rgba(90,128,87,.25), rgba(52,78,65,.25));
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.2);
+}
+
+.hero-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--fern-green), var(--brunswick-green));
+    color: var(--white);
+    box-shadow: inset 0 0 14px rgba(0,0,0,.2);
+}
+
+.hero-title {
+    margin: 0;
+    font-weight: 900;
+    color: var(--white);
+}
+
+.hero-sub {
+    color: var(--sage);
+    font-weight: 600;
+}
+
+/* stats */
+.stat-card {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(52,78,65,.6), rgba(58,90,64,.5));
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 14px;
+    border-radius: 14px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.08);
+    color: var(--white);
+}
+
+.stat-label {
+    color: var(--sage);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: .8rem;
+}
+
+.stat-value {
+    color: var(--white);
+    font-weight: 900;
+    font-size: 1.35rem;
+    margin-top: -2px;
+}
+
+/* cards and table */
+.forest-card {
+    background: rgba(0,0,0,.25);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table-forest {
+    background: linear-gradient(135deg, var(--fern-green), var(--hunter-green));
+    color: var(--white);
+}
+
+.table tbody tr:hover {
+    background: rgba(255,255,255,.04);
+}
+
+.id-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .25rem .5rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    color: var(--white);
+}
+
+/* buttons */
+.btn-forest {
+    background: linear-gradient(135deg, var(--fern-green), var(--hunter-green));
+    color: var(--white);
+    border: none;
+}
+
+    .btn-forest:hover {
+        filter: brightness(1.05);
+    }
+
+.btn-outline-forest {
+    border: 1px solid var(--sage);
+    color: var(--timberwolf);
+}
+
+    .btn-outline-forest:hover {
+        background: rgba(255,255,255,.08);
+    }
+
+/* search */
+.search-box {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    background: rgba(0,0,0,.2);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 999px;
+    padding: .4rem .6rem;
+}
+
+    .search-box i {
+        color: var(--sage);
+    }
+
+.search-input {
+    background: transparent;
+    color: var(--timberwolf);
+    border: none;
+}
+
+    .search-input:focus {
+        box-shadow: none;
+    }
